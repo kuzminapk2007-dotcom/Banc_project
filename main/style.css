@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+}
+a{
+    text-decoration: none;
+}
+.sidebar {
+      width: 280px;
+      height: 100vh;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+}
+.top{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.btn-login {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      
+}
+.avatar {
+      width: 36px;
+      height: 36px;
+      background: #4f8cff;
+      border-radius: 100%;
+}
+.btn-a{
+    font-weight: 600;
+    font-size: 20px;
+    color: black;
+
+}
+
+.menu a {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111;
+      transition: 0.2s;
+}
+.btn-bot{
+    background: linear-gradient(90deg, #00b7ff, #14c3ff);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+}
+.nav-item {
+    transition: 0.3s;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background: #F1F1F1;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-item {
+    display: block;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    padding-left: 64px;
+}
+.btn-bot:active{
+    transform: scale(0.97);
+}
+

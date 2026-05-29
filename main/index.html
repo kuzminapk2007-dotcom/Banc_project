@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="top">
+      <div class="btn-login nav-item active">
+        
+        <div class="avatar"></div>
+        <a href="#" class="btn-a">Войти</a>
+      </div>
+    <nav class="menu">
+        <a href="#" class="menu-item nav-item">Главная</a>
+        <a href="#" class="menu-item nav-item">Платежи</a>
+        <a href="#" class="menu-item nav-item">Иcтория</a>
+    </nav>
+    </div>
+    <button class="btn-bot">
+      +Создать новый счёт
+    </button>
+    
+  </aside>
+  <script>
+  const items = document.querySelectorAll('.nav-item');
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+
+      items.forEach(el => {
+        el.classList.remove('active');
+      });
+
+      item.classList.add('active');
+    });
+  });
+</script>
+
+
+</body>
+</html>
