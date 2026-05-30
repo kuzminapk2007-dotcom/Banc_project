@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банковская Система</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div class="sidebar-left-wrapper">
+      <aside class="sidebar">
+        <div class="top">
+          <div class="btn-login nav-item" data-target="screen-auth-login" id="sidebar-user-btn">
+            <div class="avatar"></div>
+            <a href="#" class="btn-a" id="user-btn-text">Войти</a>
+          </div>
+          <nav class="menu">
+            <a href="#" class="menu-item nav-item active" data-target="screen-main" id="menu-main-btn">Главная</a>
+            <a href="#" class="menu-item nav-item" data-target="screen-payments" id="menu-payments-btn">Платежи</a>
+            <a href="#" class="menu-item nav-item" data-target="screen-history" id="menu-history-btn">История</a>
+          </nav>
+        </div>
+        <button class="btn-bot">
+          + Создать новый счёт
+        </button>
+      </aside>
+    </div>
+
+    <main class="main-content">
+      <div class="inner-gray-block">
+        
+        <div id="screen-main" class="content-screen active-screen">
+          <div class="white-card">
+            <div class="cards-row">
+              
+              <div class="card-wrapper active-card" id="wrapper-card1" onclick="selectCard('card1')">
+                <div class="bank-card card-purple">
+                  <span>Purple</span>
+                  <span class="card-number">9754</span>
+                </div>
+                <div class="card-indicator"></div>
+              </div>
+              
+              <div class="card-wrapper" id="wrapper-card2" onclick="selectCard('card2')">
+                <div class="bank-card card-burgundy">
+                  <span>Burgundy</span>
+                  <span class="card-number">3312</span>
+                </div>
+                <div class="card-indicator"></div>
+              </div>
+
+            </div>
+
+            <div class="balance-text" id="main-current-balance">0,00₽</div>
+            
+            <div class="actions-row">
+              <button class="btn-gray-action" onclick="openDepositForm('main')">Пополнить</button>
+              <button class="btn-gray-action" onclick="openTransferForm('main')">Перевести</button>
+            </div>
+          </div>
+          
+          <div class="white-card">
+            <h2 class="screen-title" style="font-size: 24px; margin-bottom: 20px;">Курс</h2>
+            <div class="currency-table">
+              <div class="currency-item">
+                <div class="flag flag-usd"></div>
+                <span class="currency-name">USD</span>
+                <span>81, 14₽</span>
+              </div>
+              <div class="currency-item">
+                <div class="flag flag-cny"></div>
+                <span class="currency-name">CNY</span>
+                <span>11, 73₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-payments" class="content-screen">
+          <div class="white-card" style="position: relative; padding-bottom: 90px;">
+            <h1 class="screen-title" style="font-size: 24px;">Выберите тип операции</h1>
+            <div class="select-box-nav" onclick="openDepositForm('payments')">Пополнение счета</div>
+            <div class="select-box-nav" onclick="openTransferForm('payments')">Перевод на другой счет</div>
+            
+            <div style="position: absolute; bottom: 25px; right: 25px;">
+              <button class="btn-register" onclick="handlePaymentsCancel()">Отмена</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-history" class="content-screen">
+          <div class="white-card" style="height: 100%;">
+            <h1 class="screen-title">История</h1>
+            <div class="history-list" id="history-container"></div>
+          </div>
+        </div>
+
+        <div id="screen-auth-login" class="content-screen">
+          <div class="form-center-wrapper">
+            <h1 class="screen-title">ВХОД</h1>
+            <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
+              <div class="form-group">
+                <label>Логин</label>
+                <input type="text" class="form-input" value="Иван В">
+              </div>
+              <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" class="form-input" value="••••••••">
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-register" onclick="switchScreen('screen-auth-register')">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+                <button type="submit" class="btn-blue-submit">ВХОДИТЬ</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="screen-auth-register" class="content-screen">
+          <div class="form-center-wrapper">
+            <h1 class="screen-title">РЕГИСТРАЦИЯ</h1>
+            <form class="auth-form" onsubmit="event.preventDefault(); switchScreen('screen-auth-login');">
+              <div class="form-group">
+                <label>Придумайте логин</label>
+                <input type="text" class="form-input">
+              </div>
+              <div class="form-group">
+                <label>Придумайте пароль</label>
+                <input type="password" class="form-input">
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-register" onclick="switchScreen('screen-auth-login')">ВОЙТИ</button>
+                <button type="submit" class="btn-blue-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="screen-payment-deposit" class="content-screen">
+          <div class="white-card">
+            <h1 class="screen-title" style="font-size: 24px;">Пополнение</h1>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label>Счет зачисления</label>
+              <div class="static-account-box" id="deposit-current-card-info"></div>
+            </div>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label>Сколько пополнить (₽)</label>
+              <input type="number" class="form-input" id="deposit-amount" value="5000">
+            </div>
+            <div class="form-actions">
+              <button class="btn-register" onclick="handleOperationCancel()">Отмена</button>
+              <button class="btn-blue-submit" onclick="executeDeposit()">Подтвердить</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-payment-transfer" class="content-screen">
+          <div class="white-card">
+            <h1 class="screen-title" style="font-size: 24px;">Перевод</h1>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label>Счет списания</label>
+              <div class="static-account-box" id="transfer-current-card-info"></div>
+            </div>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label>Номер карты получателя</label>
+              <input type="text" class="form-input" id="transfer-target-number" value="3312">
+            </div>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label>Сколько перевести (₽)</label>
+              <input type="number" class="form-input" id="transfer-amount" value="1500">
+            </div>
+            <div class="form-actions">
+              <button class="btn-register" onclick="handleOperationCancel()">Отмена</button>
+              <button class="btn-blue-submit" onclick="executeTransfer()">Подтвердить</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="screen-user-profile" class="content-screen">
+          <div class="profile-layout">
+            <div class="white-card profile-main-card">
+              <div class="profile-avatar-large"></div>
+              <h2 class="profile-name">Иван В</h2>
+              <span class="profile-subtext">Редактировать ➔</span>
+            </div>
+            <div class="profile-side-buttons">
+              <button class="btn-profile-option" onclick="switchScreen('screen-profile-passport')">
+                <span>⚙️ Настройки</span>
+              </button>
+              <button class="btn-profile-option" onclick="switchScreen('screen-profile-data')">
+                <span>👤 Мои данные</span>
+              </button>
+            </div>
+          </div>
+          <button class="btn-blue-wide">Оцените работу</button>
+        </div>
+
+        <div id="screen-profile-data" class="content-screen">
+          <div class="white-card" style="height: 100%;">
+            <h1 class="screen-title">Мои данные</h1>
+            <div class="select-box-nav" onclick="switchScreen('screen-profile-passport')">Паспортные данные</div>
+            <div class="select-box-nav" onclick="switchScreen('screen-profile-credentials')">Данные аккаунта</div>
+          </div>
+        </div>
+
+        <div id="screen-profile-passport" class="content-screen">
+          <div class="white-card" style="height: 100%;">
+            <h1 class="screen-title">Паспортные данные</h1>
+            <div class="data-row">
+              <div class="data-label">Серия и номер</div>
+              <div class="data-value">45** ******</div>
+            </div>
+            <button class="btn-register" onclick="switchScreen('screen-user-profile')">Назад</button>
+          </div>
+        </div>
+
+        <div id="screen-profile-credentials" class="content-screen">
+          <div class="white-card" style="height: 100%;">
+            <h1 class="screen-title">Данные аккаунта</h1>
+            <div class="data-row">
+              <div class="data-label">Логин:</div>
+              <div class="data-value">ZXCASD</div>
+            </div>
+            <button class="btn-register" onclick="switchScreen('screen-user-profile')">Назад</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="sidebar-right-wrapper">
+      <aside class="sidebar">
+        <div class="top">
+          <button class="btn-logout" onclick="handleLogout()">Выйти</button>
+        </div>
+        <div class="sidebar-right-bottom">
+          <div class="logo-text">БА<br>НК</div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+  <script>
+    let isLoggedIn = false; 
+    let currentActiveCardId = 'card1'; 
+    let operationSourceScreen = 'main'; 
+
+    let cards = {
+      card1: { name: 'Purple', number: '9754', balance: 100000.00, color: '#3b2fa2' },
+      card2: { name: 'Burgundy', number: '3312', balance: 18474.50, color: '#610c24' }
+    };
+
+    const navItems = document.querySelectorAll('.nav-item');
+
+    function selectCard(cardId) {
+      currentActiveCardId = cardId;
+      document.querySelectorAll('.card-wrapper').forEach(w => w.classList.remove('active-card'));
+      document.getElementById(`wrapper-card${cardId.replace('card', '')}`).classList.add('active-card');
+      updateBalanceUI();
+    }
+
+    function updateBalanceUI() {
+      const activeCard = cards[currentActiveCardId];
+      document.getElementById('main-current-balance').innerText = activeCard.balance.toLocaleString('ru-RU', { minimumFractionDigits: 2 }) + '₽';
+    }
+
+    function openDepositForm(source) {
+      operationSourceScreen = source;
+      const activeCard = cards[currentActiveCardId];
+      document.getElementById('deposit-current-card-info').innerHTML = `
+        <span class="account-dot" style="background:${activeCard.color}"></span>
+        <strong>${activeCard.name}</strong> (${activeCard.number}) — ${activeCard.balance.toLocaleString('ru-RU')}₽
+      `;
+      switchScreen('screen-payment-deposit');
+    }
+
+    function openTransferForm(source) {
+      operationSourceScreen = source;
+      const activeCard = cards[currentActiveCardId];
+      document.getElementById('transfer-current-card-info').innerHTML = `
+        <span class="account-dot" style="background:${activeCard.color}"></span>
+        <strong>${activeCard.name}</strong> (${activeCard.number}) — ${activeCard.balance.toLocaleString('ru-RU')}₽
+      `;
+      const targetCardId = currentActiveCardId === 'card1' ? 'card2' : 'card1';
+      document.getElementById('transfer-target-number').value = cards[targetCardId].number;
+      switchScreen('screen-payment-transfer');
+    }
+
+    function handleOperationCancel() {
+      if (operationSourceScreen === 'payments') {
+        navigateToAndSwitch('screen-payments', 'menu-payments-btn');
+      } else {
+        navigateToAndSwitch('screen-main', 'menu-main-btn');
+      }
+    }
+
+    function handlePaymentsCancel() {
+      navigateToAndSwitch('screen-main', 'menu-main-btn');
+    }
+
+    function executeDeposit() {
+      const amount = parseFloat(document.getElementById('deposit-amount').value);
+      if (isNaN(amount) || amount <= 0) return;
+      cards[currentActiveCardId].balance += amount;
+      addHistoryItem(`Пополнение [${cards[currentActiveCardId].name}]`, amount, true);
+      updateBalanceUI();
+      navigateToAndSwitch('screen-main', 'menu-main-btn');
+    }
+
+    function executeTransfer() {
+      const targetNumber = document.getElementById('transfer-target-number').value.trim();
+      const amount = parseFloat(document.getElementById('transfer-amount').value);
+      if (isNaN(amount) || amount <= 0) return;
+
+      const sourceCard = cards[currentActiveCardId];
+      if (sourceCard.balance < amount) { alert('Недостаточно средств!'); return; }
+
+      let targetCardId = null;
+      for (let id in cards) { if (cards[id].number === targetNumber) { targetCardId = id; break; } }
+      if (targetCardId === currentActiveCardId) return;
+
+      sourceCard.balance -= amount;
+      if (targetCardId) {
+        cards[targetCardId].balance += amount;
+        addHistoryItem(`Перевод из ${sourceCard.name} в ${cards[targetCardId].name}`, amount, false);
+      } else {
+        addHistoryItem(`Перевод на карту *${targetNumber.slice(-4)}`, amount, false);
+      }
+      updateBalanceUI();
+      navigateToAndSwitch('screen-main', 'menu-main-btn');
+    }
+
+    function addHistoryItem(type, amount, isPlus) {
+      const container = document.getElementById('history-container');
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      const circleClass = isPlus ? 'circle-plus' : 'circle-minus';
+      const amountClass = isPlus ? 'amount-plus' : 'amount-minus';
+      item.innerHTML = `
+        <div class="history-info">
+          <div class="history-circle ${circleClass}"></div>
+          <span>${type}</span>
+        </div>
+        <span class="${amountClass}">${isPlus ? '+' : '-'}${amount.toLocaleString('ru-RU')}₽</span>
+      `;
+      container.insertBefore(item, container.firstChild);
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        let targetScreen = item.getAttribute('data-target');
+        if (item.id === 'sidebar-user-btn') targetScreen = isLoggedIn ? 'screen-user-profile' : 'screen-auth-login';
+        setActiveMenuItem(item);
+        switchScreen(targetScreen);
+      });
+    });
+
+    function setActiveMenuItem(menuItemElement) {
+      navItems.forEach(el => el.classList.remove('active'));
+      if (menuItemElement) menuItemElement.classList.add('active');
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.content-screen').forEach(s => s.classList.remove('active-screen'));
+      const activeScreen = document.getElementById(screenId);
+      if (activeScreen) activeScreen.classList.add('active-screen');
+    }
+
+    function navigateToAndSwitch(screenId, menuItemId) {
+      switchScreen(screenId);
+      setActiveMenuItem(document.getElementById(menuItemId));
+    }
+
+    function handleLogin() {
+      isLoggedIn = true;
+      document.getElementById('user-btn-text').innerText = 'Иван В';
+      navigateToAndSwitch('screen-main', 'menu-main-btn');
+    }
+
+    function handleLogout() {
+      isLoggedIn = false;
+      document.getElementById('user-btn-text').innerText = 'Войти';
+      navigateToAndSwitch('screen-auth-login', 'sidebar-user-btn');
+    }
+
+    updateBalanceUI();
+  </script>
+</body>
+</html>

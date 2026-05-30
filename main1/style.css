@@ -1,0 +1,698 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 400;
+      background-color: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* --- БОКОВЫЕ ПАНЕЛИ --- */
+    .sidebar {
+      width: 280px;
+      height: 100vh;
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .sidebar-left-wrapper {
+      background: #ffffff;
+      padding-left: 240px; 
+      flex-shrink: 0;
+    }
+
+    .sidebar-right-wrapper {
+      background: #ffffff;
+      padding-right: 240px; 
+      flex-shrink: 0;
+    }
+
+    .top {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* --- ЛЕВАЯ ПАНЕЛЬ --- */
+    .btn-login {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      padding-left: 64px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background: #4f8cff;
+      border-radius: 100%;
+    }
+
+    .btn-a {
+      font-weight: 600;
+      font-size: 20px;
+      color: black;
+    }
+
+    .nav-item {
+      transition: 0.3s;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: #F1F1F1;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu-item {
+      display: block;
+      padding: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #111;
+      padding-left: 64px;
+    }
+
+    .btn-bot {
+      background: linear-gradient(90deg, #00b7ff, #14c3ff);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-bot:active {
+      transform: scale(0.97);
+    }
+
+    /* --- ПРАВАЯ ПАНЕЛЬ --- */
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      color: #000000;
+      cursor: pointer;
+      padding: 12px 14px;
+    }
+
+    .sidebar-right-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 0;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.1;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 68px;
+      height: 38px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #EBEBEB;
+      transition: .3s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 30px;
+      width: 30px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #B5B5B5;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(30px);
+    }
+
+    /* --- ЦЕНТРАЛЬНАЯ ОБЛАСТЬ И ЭКРАНЫ --- */
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff; 
+      height: 100vh;
+      padding: 0 40px;
+    }
+
+    .inner-gray-block {
+      width: 100%;
+      flex-grow: 1;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      background-color: #f1f1f1;
+      border-radius: 20px; 
+      padding: 40px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+    }
+
+    .content-screen.active-screen {
+      display: flex;
+    }
+
+    .screen-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 30px;
+    }
+
+    .white-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+      margin-bottom: 24px;
+    }
+
+    /* --- КАРТОЧКИ С ПОЛОСОЧКАМИ --- */
+    .cards-row {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .bank-card {
+      width: 180px;
+      height: 110px;
+      border-radius: 16px;
+      padding: 16px;
+      color: white;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-wrapper:hover .bank-card {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+
+    .card-number {
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .card-purple { background: #3b2fa2; }
+    .card-burgundy { background: #610c24; }
+
+    .card-indicator {
+      width: 60px;
+      height: 3px;
+      background: transparent;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+
+    .card-wrapper.active-card .card-indicator {
+      background: #000000;
+    }
+
+    .balance-text {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 14px;
+    }
+
+    .btn-gray-action {
+      background: #f1f1f1;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-gray-action:hover { background: #e8e8e8; }
+
+    /* Курсы */
+    .currency-table {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .currency-item {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .flag {
+      width: 42px;
+      height: 28px;
+      border-radius: 4px;
+      margin-right: 16px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .flag-usd { background-image: url('https://flagcdn.com/w40/us.png'); }
+    .flag-cny { background-image: url('https://flagcdn.com/w40/cn.png'); }
+
+    .currency-name { flex-grow: 1; }
+
+    .static-account-box {
+      width: 100%;
+      background: #f1f1f1;
+      padding: 18px 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .account-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .select-box-nav {
+      width: 100%;
+      background: #f1f1f1;
+      padding: 18px 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .select-box-nav::after { content: '➔'; font-size: 16px; color: #555; }
+
+    /* Формы */
+    .form-center-wrapper {
+      margin: auto;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .auth-form {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-group label {
+      font-size: 18px;
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .form-input {
+      width: 100%;
+      background: #f1f1f1;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: #00b7ff; }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .btn-register {
+      background: #f1f1f1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    .btn-blue-submit {
+      background: #00b7ff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 40px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: black;
+      cursor: pointer;
+    }
+
+    /* История */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 24px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .history-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .history-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .circle-minus { background: #db6b6b; }
+    .circle-plus { background: #8ce667; }
+    .amount-plus { color: #27ae60; }
+    .amount-minus { color: #000000; }
+
+    /* Профиль */
+    .profile-layout {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .profile-main-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .profile-avatar-large {
+      width: 90px;
+      height: 90px;
+      background: #4f8cff;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .profile-name {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-subtext { font-size: 16px; color: #999; }
+
+    .profile-side-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 240px;
+    }
+
+    .btn-profile-option {
+      background: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 30px 20px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    }
+
+    .btn-blue-wide {
+      background: #00b7ff;
+      color: black;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .data-row { margin-bottom: 20px; }
+    .data-label { font-size: 16px; color: #666; margin-bottom: 6px; }
+    .data-value { font-size: 20px; font-weight: 600; }
+
+
+    /* ==========================================================================
+       ОБЛАСТЬ АДАПТИВА (ДЛЯ СМАРТФОНОВ И ПЛАНШЕТОВ С ЭКРАНОМ МЕНЬШЕ 768px)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .app-container {
+        flex-direction: column; /* Контент идет сверху вниз */
+      }
+
+      /* Скрываем правый сайдбар целиком, чтобы не занимал мобильное пространство */
+      .sidebar-right-wrapper {
+        display: none;
+      }
+
+      /* Превращаем левый сайдбар в нижнее фиксированное меню (как в Сбере) */
+      .sidebar-left-wrapper {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 70px;
+        padding-left: 0;
+        z-index: 999;
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      }
+
+      .sidebar {
+        width: 100%;
+        height: 100%;
+        padding: 0 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+      }
+
+      .sidebar .top {
+        flex-direction: row;
+        width: 100%;
+        gap: 0;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      /* Кнопка создания счета убирается на мобилках из нижнего таббара */
+      .btn-bot {
+        display: none;
+      }
+
+      /* Адаптируем пункты меню под нижнюю панель */
+      .menu {
+        flex-direction: row;
+        gap: 0;
+        width: 75%;
+        justify-content: space-around;
+      }
+
+      .menu-item {
+        padding: 8px 12px;
+        font-size: 14px;
+        padding-left: 12px; /* убираем огромный левый отступ */
+        border-radius: 10px;
+      }
+
+      .btn-login {
+        padding: 6px 10px;
+        padding-left: 10px;
+        gap: 6px;
+      }
+      .btn-login .avatar { width: 28px; height: 28px; }
+      .btn-login .btn-a { font-size: 14px; }
+
+      /* Настройки центральной области контента */
+      .main-content {
+        padding: 0 10px;
+        height: calc(100vh - 70px); /* Вычитаем высоту нижнего меню */
+      }
+
+      .inner-gray-block {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .screen-title {
+        font-size: 26px;
+        margin-bottom: 20px;
+      }
+
+      .white-card {
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      /* Карточки на главной выстраиваются в столбик, если экран очень узкий */
+      .cards-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .bank-card {
+        width: 100%;
+        max-width: 280px; /* Растягиваем карточки пошире */
+      }
+
+      .balance-text {
+        font-size: 32px;
+        text-align: center;
+        margin-top: 14px;
+      }
+
+      .actions-row {
+        justify-content: center;
+      }
+
+      .btn-gray-action {
+        padding: 12px 20px;
+        font-size: 16px;
+        flex-grow: 1;
+        text-align: center;
+      }
+
+      /* Мобильная адаптация профиля */
+      .profile-layout {
+        flex-direction: column;
+      }
+      .profile-side-buttons {
+        width: 100%;
+      }
+      .btn-profile-option {
+        padding: 20px;
+      }
+    }
