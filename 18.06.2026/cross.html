@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банковская Система</title>
+  <link rel="stylesheet" href="cross.css">
+</head>
+<body>
+<!--левая панель-->
+  <div class="app-content">
+    <div class="sidebar-left-wrapper">
+      <aside class="sidebar">
+        <div class="top">
+          <div class="btn-login nav-item">
+            <div class="avatar"></div>
+            <a href="#" class="btn-a" id="sidebar-text">Войти</a>
+          </div>
+          <nav class="menu">
+            <a href="#" class="menu-item nav-item">Главная</a>
+            <a href="#" class="menu-item nav-item">Платежи</a>
+            <a href="#" class="menu-item nav-item">История</a>
+          </nav>
+        </div>
+        <button class="btn-bot">+ Создать новый счёт</button>
+      </aside>
+    </div>
+
+    <main class="main-content">
+     <!--вход--> 
+      <div id="screen-auto-login" class="content-screen active-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">ВХОД</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
+            <div class="form-group">
+              <label>Логин</label>
+              <input type="text" id="login-field" class="form-input" placeholder="Введите свой логин">
+            </div>
+            <div class="form-group">
+              <label>Пароль</label>
+              <input type="password" id="password-field" class="form-input" placeholder="Введите свой пароль">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-register" onclick="switchScreen('screen-auth-register')">РЕГИСТРАЦИЯ</button>
+              <button type="submit" class="btn-blue-submit">ВОЙТИ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+<!--регистрация-->
+      <div id="screen-auth-register" class="content-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">РЕГИСТРАЦИЯ</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleRegister();">
+            <div class="form-group">
+              <label>Логин</label>
+              <input type="text" id="reg-login-field" class="form-input" placeholder="Придумайте логин">
+            </div>
+            <div class="form-group">
+              <label>Пароль</label>
+              <input type="password" id="reg-password-field" class="form-input" placeholder="Придумайте пароль">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-register" onclick="switchScreen('screen-auto-login')">ВОЙТИ</button>
+              <button type="submit" class="btn-blue-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    <!--главный экран-->
+      <div id="screen-main" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="inner-gray-block">
+            
+            <div class="white-card">
+              <div class="cards-row">
+                    <div class="card-wrapper active-card" onclick="selectCard(this)" data-balance="118 474, 50₽">
+                        <div class="bank-card card-purple">
+                            <span class="card-number">9754</span>
+                        </div>
+                        <div class="card-indicator"></div> </div>
+
+                        <div class="card-wrapper" onclick="selectCard(this)" data-balance="25 300, 00 ₽">
+                        <div class="bank-card card-darkred">
+                            <span class="card-number">3312</span>
+                        </div>
+                        <div class="card-indicator"></div> </div>
+            </div>
+              <div class="balance-text" id="main-current-balance">118 474, 50₽</div>
+              <div class="action-buttons-row">
+                <button class="btn-action-gray" onclick="navigateToAndSwitch('screen-payments', paymentsTab)">Пополнить</button>
+                <button class="btn-action-gray" onclick="navigateToAndSwitch('screen-payments', paymentsTab)">Перевести</button>
+              </div>
+            </div>
+
+            <div class="white-card">
+              <h2 class="rates-title">Курс</h2>
+              <div class="currency-row">
+                <div class="currency-label">
+                  <img src="usa.webp" class="flag-img flag-usa">
+                  <span class="currency-code">USD</span>
+                </div>
+                <div class="currency-value">81,14₽</div>
+              </div>
+              <div class="currency-row">
+                <div class="currency-label">
+                  <img src="cny.webp" class="flag-img flag-cny">
+                  <span class="currency-code">CNY</span>
+                </div>
+                <div class="currency-value">11,73₽</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+<!--выбор операции-->
+<div id="screen-payments" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card">
+            <h2 class="pay-title">Выберите тип операции</h2>
+            <div class="payment-options">
+              
+              <div class="pay-option-row">
+                <span>Пополнение счета</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+
+              <div class="pay-option-row">
+                <span>Перевод на другой счет</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- перевод-->
+
+
+    </main>
+<!--правая панель-->
+    <div class="sidebar-right-wrapper">
+      <aside class="right-panel">
+        <div class="top1">
+          <img class="out" src="Log_Out.png" alt="">
+          <a href="#" class="logoout-link">Выйти</a>
+        </div>
+        <div class="logo-bank">БА<br>НК</div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    let isAuthorized = localStorage.getItem('isAuthorized') === 'true';
+    let currentScreen = localStorage.getItem('currentScreen') || 'screen-auto-login';
+
+    const navItems = document.querySelectorAll('.nav-item');
+    const loginBtn = document.querySelector('.btn-login');
+    const mainTab = navItems[1];
+    const paymentsTab = navItems[2];
+    const historyTab = navItems[3];
+
+    // Функция для обрезки логина до 15 символов
+    function formatLogin(login) {
+      if (login.length > 15) {
+        return login.substring(0, 12) + '...';
+      }
+      return login;
+    }
+
+    function initApp() {
+      if (isAuthorized) {
+        // Получаем сохраненный логин или выводим дефолтное имя, если его нет
+        const savedLogin = localStorage.getItem('userLogin') || 'Пользователь';
+        document.getElementById('sidebar-text').innerText = formatLogin(savedLogin);
+        
+        if (currentScreen === 'screen-auto-login' || currentScreen === 'screen-auth-register') {
+          currentScreen = 'screen-main';
+        }
+        
+        let targetTab = mainTab;
+        if (currentScreen === 'screen-payments') targetTab = paymentsTab;
+        if (currentScreen === 'screen-history') targetTab = historyTab;
+        
+        switchScreen(currentScreen);
+        navItems.forEach(el => el.classList.remove('active'));
+        if (targetTab) targetTab.classList.add('active');
+      } else {
+        document.getElementById('sidebar-text').innerText = 'Войти';
+        if (currentScreen !== 'screen-auto-login' && currentScreen !== 'screen-auth-register') {
+          currentScreen = 'screen-auto-login';
+        }
+        switchScreen(currentScreen);
+        navItems.forEach(el => el.classList.remove('active'));
+        if (loginBtn) loginBtn.classList.add('active');
+      }
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        if (!item.classList.contains('btn-login') && !isAuthorized) {
+          alert("Сначала зарегистрируйтесь или войдите!");
+          return;
+        }
+
+        navItems.forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+
+        if (isAuthorized) {
+          if (item === mainTab) {
+            switchScreen('screen-main');
+          } else if (item === paymentsTab) {
+            switchScreen('screen-payments');
+          } else if (item === historyTab) {
+            switchScreen('screen-history');
+          }
+        }
+      });
+    });
+
+    function navigateToAndSwitch(screenId, targetTabElement) {
+      switchScreen(screenId);
+      navItems.forEach(el => el.classList.remove('active'));
+      if (targetTabElement) {
+        targetTabElement.classList.add('active');
+      }
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.content-screen').forEach(screen => {
+        screen.classList.remove('active-screen');
+      });
+
+      document.getElementById('login-field').value = '';
+      document.getElementById('password-field').value = '';
+
+      document.getElementById('reg-login-field').value = '';
+      document.getElementById('reg-password-field').value = '';
+      
+      const targetScreen = document.getElementById(screenId);
+      if (targetScreen) {
+        targetScreen.classList.add('active-screen');
+        localStorage.setItem('currentScreen', screenId);
+      }
+
+      const sidebarText = document.getElementById('sidebar-text');
+      if (sidebarText && !isAuthorized) {
+        if (screenId === 'screen-auto-login') {
+          sidebarText.innerText = 'Войти';
+        } else if (screenId === 'screen-auth-register') {
+          sidebarText.innerText = 'Регистрация';
+        }
+      }
+    }
+
+    const loginRegex = /^[a-zA-Z0-9]{6,}$/;
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+    function handleLogin() {
+      const loginField = document.getElementById('login-field');
+      const passwordField = document.getElementById('password-field');
+      
+      if (!loginRegex.test(loginField.value)) {
+        alert("Ошибка логина: используйте только английские буквы и цифры (минимум 6 символов).");
+        loginField.focus();
+        return;
+      }
+
+      if (!passwordRegex.test(passwordField.value)) {
+        alert("Ошибка пароля: минимум 6 символов, обязательно должна быть хотя бы одна буква и одна цифра.");
+        passwordField.focus();
+        return;
+      }
+
+      alert("Вход выполнен успешно!");
+      
+      isAuthorized = true;
+      localStorage.setItem('isAuthorized', 'true');
+      
+      // Запоминаем логин пользователя в localStorage
+      localStorage.setItem('userLogin', loginField.value);
+
+      // Обновляем текст в меню с применением обрезки строки
+      document.getElementById('sidebar-text').innerText = formatLogin(loginField.value);
+
+      loginField.value = '';
+      passwordField.value = '';
+
+      navigateToAndSwitch('screen-main', mainTab);
+    }
+
+    function handleRegister() {
+      const regLoginField = document.getElementById('reg-login-field');
+      const regPasswordField = document.getElementById('reg-password-field');
+
+      if (!loginRegex.test(regLoginField.value)) {
+        alert("Ошибка регистрации логина: только английские буквы и цифры (минимум 6 символов).");
+        regLoginField.focus();
+        return;
+      }
+
+      if (!passwordRegex.test(regPasswordField.value)) {
+        alert("Ошибка регистрации пароля: минимум 6 символов, обязательно буквы и цифры.");
+        regPasswordField.focus();
+        return;
+      }
+
+      alert("Регистрация успешна! Теперь вы можете войти.");
+
+      const savedLogin = regLoginField.value;
+      const savedPassword = regPasswordField.value;
+
+      regLoginField.value = '';
+      regPasswordField.value = '';
+      
+      switchScreen('screen-auto-login'); 
+
+      document.getElementById('login-field').value = savedLogin;
+      document.getElementById('password-field').value = savedPassword;
+    }
+
+    const logoutBtn = document.querySelector('.top1');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        if (!isAuthorized) {
+          alert("Вы еще не вошли в систему!");
+          return;
+        }
+
+        isAuthorized = false;
+        localStorage.setItem('isAuthorized', 'false');
+        localStorage.removeItem('currentScreen');
+        localStorage.removeItem('userLogin'); // Удаляем логин из памяти при выходе
+
+        document.getElementById('sidebar-text').innerText = 'Войти';
+
+        alert("Вы вышли из системы.");
+
+        navigateToAndSwitch('screen-auto-login', loginBtn);
+      });
+    }
+
+    // Запускаем инициализацию мгновенно, чтобы избежать прыжков разметки
+    initApp();
+
+    function selectCard(element) {
+      const balanceDisplay = document.getElementById('main-current-balance');
+      
+      // Защита от повторного клика
+      if (element.classList.contains('active-card')) return;
+
+      // Запуск анимации исчезновения текста
+      balanceDisplay.classList.add('balance-fade-out');
+
+      setTimeout(() => {
+          // Убираем активность со всех карт
+          document.querySelectorAll('.card-wrapper').forEach(card => card.classList.remove('active-card'));
+          // Добавляем активность выбранной
+          element.classList.add('active-card');
+          
+          // Меняем текст баланса
+          balanceDisplay.innerText = element.getAttribute('data-balance');
+          
+          // Появление текста
+          balanceDisplay.classList.remove('balance-fade-out');
+      }, 50);
+    }
+    function navigateToAndSwitch(screenId, targetTabElement) {
+  switchScreen(screenId);
+  navItems.forEach(el => el.classList.remove('active'));
+  if (targetTabElement) {
+    targetTabElement.classList.add('active');
+  }
+}
+  </script>
+</body>
+</html>
