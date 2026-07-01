@@ -1,0 +1,19 @@
+node server.js - запуск сервера 
+TRUNCATE TABLE users RESTART IDENTITY CASCADE; - очистка таблицы
+npm install скачать node_modules
+CREATE TABLE public.users (
+    id SERIAL PRIMARY KEY,
+
+    login CHARACTER VARYING(100) NOT NULL UNIQUE,
+
+    password_hash CHARACTER VARYING(255) NOT NULL,
+
+    phone_number CHARACTER VARYING(20),
+
+    passport_series_number CHARACTER VARYING(20),
+
+    passport_issue_date DATE,
+
+    passport_issued_by TEXT
+
+);  создание таблицы 
