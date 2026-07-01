@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банковская Система</title>
+  <link rel="stylesheet" href="flip.css">
+</head>
+<body>
+  
+<div class="app-content">
+    <div class="sidebar-left-wrapper">
+      <aside class="sidebar">
+        <div class="top">
+          <div class="btn-login nav-item" id="sidebar-profile-trigger">
+            <div class="avatar"></div>
+            <a href="#" class="btn-a" id="sidebar-text">Войти</a>
+          </div>
+          <nav class="menu">
+            <a href="#" class="menu-item nav-item">Главная</a>
+            <a href="#" class="menu-item nav-item">Платежи</a>
+            <a href="#" class="menu-item nav-item">История</a>
+          </nav>
+        </div>
+        <button class="btn-bot" onclick="handleCreateAccountClick()">+ Создать новый счёт</button>
+      </aside>
+    </div>
+
+    <main class="main-content">
+      <div id="screen-auto-login" class="content-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">ВХОД</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
+            <div class="form-group">
+              <label>Логин</label>
+              <input type="text" id="login-field" class="form-input" placeholder="Введите свой логин" maxlength="20">
+            </div>
+            <div class="form-group">
+              <label>Пароль</label>
+              <input type="password" id="password-field" class="form-input" placeholder="Введите свой пароль">
+            </div>
+            <div class="form-actions">
+              <!-- ИСПРАВЛЕНО: Кнопка снова на русском языке -->
+              <button type="button" class="btn-register" onclick="switchScreen('screen-auth-register')">РЕГИСТРАЦИЯ</button>
+              <button type="submit" class="btn-blue-submit">ВОЙТИ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="screen-auth-register" class="content-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">РЕГИСТРАЦИЯ</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleRegister();">
+            <div class="form-group">
+              <label>Логин</label>
+              <input type="text" id="reg-login-field" class="form-input" placeholder="Придумайте логин" maxlength="20">
+            </div>
+            <div class="form-group">
+              <label>Пароль</label>
+              <input type="password" id="reg-password-field" class="form-input" placeholder="Придумайте пароль">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-register" onclick="switchScreen('screen-auto-login')">ВХОД</button>
+              <button type="submit" class="btn-blue-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="screen-main" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="inner-gray-block">
+            <div class="white-card">
+              <div class="cards-slider-wrapper">
+                <button type="button" class="card-scroll-btn btn-left" style="display: none;" onclick="document.getElementById('main-cards-container').scrollBy({left: -200, behavior: 'smooth'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                <div class="cards-row" id="main-cards-container"></div>
+                <button type="button" class="card-scroll-btn btn-right" style="display: none;" onclick="document.getElementById('main-cards-container').scrollBy({left: 200, behavior: 'smooth'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+              </div>
+              <div class="balance-text" id="main-current-balance">0,00₽</div>
+              <div class="action-buttons-row" id="main-actions-container">
+                <button class="btn-action-gray" onclick="openDepositForm()">Пополнить</button>
+                <button class="btn-action-gray" onclick="openTransferForm()">Перевести</button>
+              </div>
+            </div>
+
+            <div class="white-card">
+              <h2 class="rates-title">Курс</h2>
+              <div class="currency-row">
+                <div class="currency-label">
+                  <div class="currency-icon-circle">$</div>
+                  <span class="currency-code">USD</span>
+                </div>
+                <div class="currency-value" id="usd-rate">Загрузка...</div>
+              </div>
+              <div class="currency-row">
+                <div class="currency-label">
+                  <div class="currency-icon-circle">€</div>
+                  <span class="currency-code">EUR</span>
+                </div>
+                <div class="currency-value" id="eur-rate">Загрузка...</div>
+              </div>
+              <div class="currency-row">
+                <div class="currency-label">
+                  <div class="currency-icon-circle">¥</div>
+                  <span class="currency-code">CNY</span>
+                </div>
+                <div class="currency-value" id="cny-rate">Загрузка...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="screen-payments" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card">
+            <h2 class="pay-title">Выберите тип операции</h2>
+            <div class="payment-options">
+              <div class="pay-option-row" onclick="openDepositForm()">
+                <span>Пополнение счета</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+              <div class="pay-option-row" onclick="openTransferForm()">
+                <span>Перевод на другой счет</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-payment-transfer" class="content-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">Перевод</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleTransferSubmit();">
+            <div class="form-group">
+              <label>Выберите счет списания</label>
+              <select id="transfer-source-card" class="form-input"></select>
+            </div>
+            <div class="form-group">
+              <label>Выберите счет зачисления</label>
+              <select id="transfer-target-account" class="form-input"></select>
+            </div>
+            <div class="form-group">
+              <label>Сколько перевести</label>
+              <input type="number" id="transfer-amount" class="form-input" placeholder="Сумма перевода в ₽">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-register" onclick="cancelTransfer()">Отмена</button>
+              <button type="submit" class="btn-blue-submit">Подтвердить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="screen-payment-deposit" class="content-screen">
+        <div class="form-center-wrapper">
+          <h1 class="screen-title">Пополнение</h1>
+          <form class="auth-form" onsubmit="event.preventDefault(); handleDepositSubmit();">
+            <div class="form-group">
+              <label>Выберите счет списания</label>
+              <select id="deposit-source-card" class="form-input"></select>
+            </div>
+            <div class="form-group">
+              <label>Выберите счет зачисления</label>
+              <select id="deposit-target-card" class="form-input"></select>
+            </div>
+            <div class="form-group">
+              <label>Сколько пополнить</label>
+              <input type="number" id="deposit-amount" class="form-input" placeholder="Сумма пополнения в ₽">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-register" onclick="cancelDeposit()">Отмена</button>
+              <button type="submit" class="btn-blue-submit">Подтвердить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="screen-history" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card history-card">
+            <h2 class="screen-title history-title">История операций</h2>
+            <div class="history-list" id="history-container">
+              <div class="history-empty">История пуста</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-profile" class="content-screen">
+        <div class="profile-layout-wrapper">
+          <div class="profile-main-card">
+            <div class="profile-avatar-large"></div>
+            <h2 class="profile-username" id="profile-name-display"></h2>
+            <a href="#" class="profile-edit-link" id="profile-verify-btn">Профиль <span id="profile-status-mark"></span></a>
+          </div>
+          <div class="profile-side-cards">
+            <div class="profile-small-card">
+              <img src="Settings_Fill.png" class="profile-icon icon-settings" alt="">
+              <span class="profile-card-text">Настройки</span>
+            </div>
+            <div class="profile-small-card" id="open-my-data-btn">
+              <img src="Person_User_Fill.png" class="profile-icon icon-data" alt="">
+              <span class="profile-card-text">Мои данные</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-rate-app">Оцените нашу работу</button>
+      </div>
+
+      <div id="screen-my-data" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card my-data-card">
+            <h2 class="pay-title my-data-title">Мои данные</h2>
+            <div class="payment-options spec-options-width">
+              <div class="pay-option-row my-data-row" onclick="openPassportScreen()">
+                <span>Паспортные данные</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+              <div class="pay-option-row my-data-row" onclick="openCredentialsScreen()">
+                <span>Учётные данные</span>
+                <img src="strelka.svg" class="arrow-icon-right" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-passport-data" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card passport-card">
+            <div class="passport-header">
+              <div class="btn-back-passport" onclick="switchScreen('screen-my-data')">
+                <img src="strelka.svg" class="arrow-icon-left" alt="Назад">
+              </div>
+              <h2 class="passport-main-title">Паспортные данные</h2>
+            </div>
+            <div class="passport-grid-legacy">
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Серия и номер паспорта:</span>
+                <span class="passport-legacy-value" id="pass-number-view">Не заполнено</span>
+              </div>
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Дата выдачи:</span>
+                <span class="passport-legacy-value" id="pass-date-view">Не заполнено</span>
+              </div>
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Кем выдан:</span>
+                <span class="passport-legacy-value" id="pass-issued-view">Не заполнено</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-credentials-data" class="content-screen">
+        <div class="form-center-wrapper">
+          <div class="white-card passport-card">
+            <div class="passport-header">
+              <div class="btn-back-passport" onclick="switchScreen('screen-my-data')">
+                <img src="strelka.svg" class="arrow-icon-left" alt="Назад">
+              </div>
+              <h2 class="passport-main-title">Учетные данные</h2>
+            </div>
+            <div class="passport-grid-legacy">
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Логин:</span>
+                <span class="passport-legacy-value" id="cred-login-view">Не заполнено</span>
+              </div>
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Пароль:</span>
+                <span class="passport-legacy-value" id="cred-password-view">Не заполнено</span>
+              </div>
+              <div class="passport-legacy-item">
+                <span class="passport-legacy-label">Привязанный телефон:</span>
+                <span class="passport-legacy-value" id="cred-phone-view">Не заполнено</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="sidebar-right-wrapper">
+      <aside class="right-panel">
+        <div class="top1">
+          <img class="out" src="Log_Out.png" alt="">
+          <a href="#" class="logoout-link">Выйти</a>
+        </div>
+        <div class="logo-bank">БА<br>НК</div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const BACKEND_URL = 'http://127.0.0.1:3000'; 
+
+    let isAuthorized = localStorage.getItem('isAuthorized') === 'true';
+    let currentScreen = localStorage.getItem('currentScreen') || 'screen-auto-login';
+    let activeCardIndex = parseInt(localStorage.getItem('activeCardIndex')) || 0;
+    let isVerified = localStorage.getItem('isVerified') === 'true';
+    let transactionHistory = JSON.parse(localStorage.getItem('transactionHistory')) || [];
+
+    const defaultCards = [
+      { number: "9754", balance: 118474.50, colorClass: "card-purple" }
+    ];
+
+    if (!localStorage.getItem('userCards')) {
+      localStorage.setItem('userCards', JSON.stringify(defaultCards));
+    }
+
+    function getUserCards() {
+      return JSON.parse(localStorage.getItem('userCards'));
+    }
+
+    function saveUserCards(cards) {
+      localStorage.setItem('userCards', JSON.stringify(cards));
+    }
+
+    const navItems = document.querySelectorAll('.nav-item');
+    const loginBtn = document.querySelector('.btn-login');
+    const mainTab = navItems[1];
+    const paymentsTab = navItems[2];
+    const historyTab = navItems[3];
+
+    function formatCurrency(value) {
+      return value.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
+    }
+
+    function formatLogin(login) {
+      if (login.length > 15) {
+        return login.substring(0, 12) + '...';
+      }
+      return login;
+    }
+
+    async function loadActualRates() {
+      const usdRateEl = document.getElementById('usd-rate');
+      const eurRateEl = document.getElementById('eur-rate');
+      const cnyRateEl = document.getElementById('cny-rate');
+      
+      if (!usdRateEl || !eurRateEl || !cnyRateEl) return;
+
+      try {
+        const response = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
+        if (!response.ok) throw new Error('Ошибка сети при запросе курса валют');
+        
+        const data = await response.json();
+        const usdValue = data.Valute.USD.Value;
+        const eurValue = data.Valute.EUR.Value;
+        const cnyValue = data.Valute.CNY.Value;
+
+        usdRateEl.innerText = usdValue.toFixed(4).replace('.', ',') + '₽';
+        eurRateEl.innerText = eurValue.toFixed(4).replace('.', ',') + '₽';
+        cnyRateEl.innerText = cnyValue.toFixed(4).replace('.', ',') + '₽';
+      } catch (error) {
+        console.error('Не удалось загрузить курс валют через API:', error);
+        usdRateEl.innerText = '81,1425₽';
+        eurRateEl.innerText = '88,4512₽';
+        cnyRateEl.innerText = '11,7312₽';
+      }
+    }
+
+    function renderMainCards() {
+      const container = document.getElementById('main-cards-container');
+      const balanceDisplay = document.getElementById('main-current-balance');
+      const actionsContainer = document.getElementById('main-actions-container');
+      if (!container) return;
+
+      container.innerHTML = '';
+      const parentWhiteCard = container.closest('.white-card');
+
+      if (!isVerified) {
+        if (parentWhiteCard) parentWhiteCard.classList.add('verification-compact');
+        container.innerHTML = `
+          <div class="verify-inline-box">
+            <h3 class="verify-box-title">Подтверждение профиля</h3>
+            <p class="verify-box-subtitle">Для активации карт и счетов заполните данные:</p>
+            <div class="verify-input-row">
+              <input type="text" id="inline-passport" class="verify-field" placeholder="Серия и номер паспорта" maxlength="11">
+              <div class="phone-input-wrapper">
+                <span class="phone-prefix">+7</span>
+                <input type="text" id="inline-phone" class="verify-field phone-field" placeholder="(999) 000-00-00" maxlength="15">
+              </div>
+            </div>
+            <div class="verify-input-row">
+              <input type="text" id="inline-issued-date" class="verify-field" placeholder="Дата выдачи (ДД.ММ.ГГГГ)" maxlength="10">
+              <input type="text" id="inline-issued" class="verify-field" placeholder="Кем выдан паспорт">
+            </div>
+            <button class="btn-blue-submit verify-submit-btn" onclick="submitInlineVerification()">Подтвердить профиль</button>
+          </div>
+        `;
+        
+        const phoneInput = document.getElementById('inline-phone');
+        if (phoneInput) {
+          phoneInput.addEventListener('input', (e) => {
+            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+            e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '') + (x[4] ? '-' + x[4] : '');
+          });
+        }
+        
+        const passportInput = document.getElementById('inline-passport');
+        if (passportInput) {
+          passportInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 4) {
+              val = val.slice(0, 4) + ' ' + val.slice(4, 10);
+            }
+            e.target.value = val;
+          });
+        }
+
+        const dateInput = document.getElementById('inline-issued-date');
+        if (dateInput) {
+          dateInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 2 && val.length <= 4) {
+              val = val.slice(0, 2) + '.' + val.slice(2);
+            } else if (val.length > 4) {
+              val = val.slice(0, 2) + '.' + val.slice(2, 4) + '.' + val.slice(4, 8);
+            }
+            e.target.value = val;
+          });
+        }
+
+        if (balanceDisplay) balanceDisplay.innerText = '';
+        if (actionsContainer) actionsContainer.style.display = 'none';
+        
+        const scrollBtns = document.querySelectorAll('.card-scroll-btn');
+        scrollBtns.forEach(btn => btn.style.display = 'none');
+        return;
+      }
+
+      if (parentWhiteCard) parentWhiteCard.classList.remove('verification-compact');
+      if (actionsContainer) actionsContainer.style.display = 'flex';
+      const cards = getUserCards();
+
+      const scrollBtns = document.querySelectorAll('.card-scroll-btn');
+      if (cards.length >= 3) {
+        scrollBtns.forEach(btn => btn.style.display = 'flex');
+      } else {
+        scrollBtns.forEach(btn => btn.style.display = 'none');
+      }
+
+      if (cards.length === 0) {
+        container.innerHTML = '<div class="history-empty" style="padding: 20px 0;">У вас пока нет активных счетов</div>';
+        if (balanceDisplay) balanceDisplay.innerText = '0,00 ₽';
+        return;
+      }
+
+      cards.forEach((card, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = `card-wrapper ${index === activeCardIndex ? 'active-card' : ''}`;
+        wrapper.onclick = () => selectCard(index);
+
+        wrapper.innerHTML = `
+          <div class="bank-card ${card.colorClass}">
+              <span class="card-number">${card.number}</span>
+          </div>
+          <div class="card-indicator"></div>
+        `;
+        container.appendChild(wrapper);
+      });
+
+      if (cards[activeCardIndex]) {
+        balanceDisplay.innerText = formatCurrency(cards[activeCardIndex].balance);
+      } else if (cards.length > 0) {
+        activeCardIndex = 0;
+        localStorage.setItem('activeCardIndex', 0);
+        balanceDisplay.innerText = formatCurrency(cards[0].balance);
+      }
+    }
+
+    async function submitInlineVerification() {
+      const passport = document.getElementById('inline-passport').value.trim().toUpperCase();
+      const phone = document.getElementById('inline-phone').value.trim();
+      const issued = document.getElementById('inline-issued').value.trim().toUpperCase();
+      const issuedDate = document.getElementById('inline-issued-date').value.trim();
+
+      if (passport.length < 11) {
+        alert("Пожалуйста, заполните серию и номер паспорта корректно (10 цифр).");
+        return;
+      }
+      if (phone.length < 15) {
+        alert("Пожалуйста, введите корректный номер телефона.");
+        return;
+      }
+      
+      const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[012])\.(19|20)\d\d$/;
+      if (!dateRegex.test(issuedDate)) {
+        alert("Укажите корректную дату выдачи в формате ДД.ММ.ГГГГ");
+        return;
+      }
+
+      const parts = issuedDate.split('.');
+      const inputDate = new Date(parts[2], parts[1] - 1, parts[0]);
+      const today = new Date();
+      if (inputDate > today) {
+        alert("Дата выдачи паспорта не может быть в будущем времени!");
+        return;
+      }
+
+      if (issued.length < 5) {
+        alert("Пожалуйста, заполните поле 'Кем выдан паспорт'.");
+        return;
+      }
+
+      const dbFormattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+      const currentUsername = localStorage.getItem('userLogin');
+
+      try {
+        const response = await fetch(`${BACKEND_URL}/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: currentUsername,
+            phone_number: '+7 ' + phone,
+            passport_series_number: passport,
+            passport_issue_date: dbFormattedDate,
+            passport_issued_by: issued
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          isVerified = true;
+          localStorage.setItem('isVerified', 'true');
+          
+          localStorage.setItem('passport_number', passport);
+          localStorage.setItem('passport_phone', '+7 ' + phone);
+          localStorage.setItem('passport_issued', issued);
+          localStorage.setItem('passport_date', issuedDate);
+          
+          alert("Профиль успешно подтвержден! Данные сохранены в базу.");
+          renderMainCards();
+          updateProfileStatusText();
+        } else {
+          alert("Ошибка сохранения: " + data.message);
+        }
+      } catch (error) {
+        console.error('Ошибка отправки паспортных данных:', error);
+        alert('Не удалось сохранить данные на сервере. Проверьте подключение бэкенда.');
+      }
+    }
+
+    function updateProfileStatusText() {
+      const link = document.getElementById('profile-verify-btn');
+      if (!link) return;
+
+      if (isVerified) {
+        link.innerHTML = 'Профиль подтвержден <span style="color: #2ecc71; font-weight:bold;">✓</span>';
+      } else {
+        link.innerHTML = 'Профиль <span id="profile-status-mark">›</span>';
+      }
+    }
+
+    function openPassportScreen() {
+      const passNumber = localStorage.getItem('passport_number') || 'Не заполнено';
+      const passIssued = localStorage.getItem('passport_issued') || 'Не заполнено';
+      const passDate = localStorage.getItem('passport_date') || 'Не заполнено';
+
+      document.getElementById('pass-number-view').innerText = passNumber;
+      document.getElementById('pass-issued-view').innerText = passIssued;
+      document.getElementById('pass-date-view').innerText = passDate;
+
+      switchScreen('screen-passport-data');
+    }
+
+    function openCredentialsScreen() {
+      const currentLogin = localStorage.getItem('userLogin') || 'Не заполнено';
+      const currentPassword = localStorage.getItem('userPassword') || 'Не заполнено';
+      const passPhone = localStorage.getItem('passport_phone') || 'Не заполнено';
+
+      document.getElementById('cred-login-view').innerText = currentLogin;
+      document.getElementById('cred-password-view').innerText = currentPassword;
+      document.getElementById('cred-phone-view').innerText = passPhone;
+
+      switchScreen('screen-credentials-data');
+    }
+
+    function handleCreateAccountClick() {
+      if (!isAuthorized) {
+        alert("Сначала зарегистрируйтесь или войдите!");
+        return;
+      }
+      if (!isVerified) {
+        alert("Ошибка: Создание новых счетов заблокировано до подтверждения профиля на главной странице!");
+        switchScreen('screen-main');
+        navItems.forEach(el => el.classList.remove('active'));
+        if (mainTab) mainTab.classList.add('active');
+        renderMainCards();
+        return;
+      }
+      
+      let cards = getUserCards();
+      const randomArr = ['card-purple', 'card-darkred'];
+      const randomColor = randomArr[Math.floor(Math.random() * randomArr.length)];
+      const randomNum = Math.floor(1000 + Math.random() * 9000).toString();
+      
+      cards.push({ number: randomNum, balance: 0.00, colorClass: randomColor });
+      saveUserCards(cards);
+      renderMainCards();
+      alert(`Новый счет **** ${randomNum} успешно создан!`);
+    }
+
+    function addHistoryEntry(type, amount, cardNumber, details = '') {
+      const entry = {
+        id: Date.now(),
+        type: type,
+        amount: amount,
+        cardNumber: cardNumber,
+        details: details,
+        timestamp: new Date().toLocaleString('ru-RU')
+      };
+      transactionHistory.unshift(entry);
+      localStorage.setItem('transactionHistory', JSON.stringify(transactionHistory));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('history-container');
+      if (!container) return;
+
+      if (transactionHistory.length === 0) {
+        container.innerHTML = '<div class="history-empty">История пуста</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      transactionHistory.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        const isPlus = entry.type === 'Пополнение';
+
+        item.innerHTML = `
+          <div class="history-info">
+              <div class="history-icon ${isPlus ? 'plus' : 'minus'}">${isPlus ? '+' : '−'}</div>
+              <div class="history-desc">
+                  <span style="font-weight:600; display:block;">${entry.type}</span>
+                  <div style="font-size:12px; color:#888; margin-top:2px;">${entry.details}</div>
+              </div>
+          </div>
+          <span class="history-amount">${isPlus ? '+' : '−'}${entry.amount.toLocaleString('ru-RU', { minimumFractionDigits: 2 })} ₽</span>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function initApp() {
+      loadActualRates();
+
+      if (isAuthorized) {
+        const savedLogin = localStorage.getItem('userLogin') || 'Пользователь';
+        document.getElementById('sidebar-text').innerText = formatLogin(savedLogin);
+        
+        const pName = document.getElementById('profile-name-display');
+        if (pName) pName.innerText = savedLogin;
+        
+        if (currentScreen === 'screen-auto-login' || currentScreen === 'screen-auth-register') {
+          currentScreen = 'screen-main';
+        }
+        
+        let targetTab = mainTab;
+        if (currentScreen === 'screen-payments' || currentScreen === 'screen-payment-transfer' || currentScreen === 'screen-payment-deposit') targetTab = paymentsTab;
+        if (currentScreen === 'screen-history') targetTab = historyTab;
+        if (currentScreen === 'screen-profile' || currentScreen === 'screen-my-data' || currentScreen === 'screen-passport-data' || currentScreen === 'screen-credentials-data') targetTab = loginBtn;
+        
+        switchScreen(currentScreen);
+        navItems.forEach(el => el.classList.remove('active'));
+        if (targetTab) targetTab.classList.add('active');
+
+        renderMainCards();
+        renderHistory();
+        updateProfileStatusText();
+
+        if (currentScreen === 'screen-payment-transfer') updateTransferSourceCards();
+        if (currentScreen === 'screen-payment-deposit') updateDepositCards();
+        if (currentScreen === 'screen-passport-data') openPassportScreen();
+        if (currentScreen === 'screen-credentials-data') openCredentialsScreen();
+      } else {
+        document.getElementById('sidebar-text').innerText = 'Войти';
+        if (currentScreen !== 'screen-auto-login' && currentScreen !== 'screen-auth-register') {
+          currentScreen = 'screen-auto-login';
+        }
+        switchScreen(currentScreen);
+        navItems.forEach(el => el.classList.remove('active'));
+        if (loginBtn) loginBtn.classList.add('active');
+      }
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        if (!item.classList.contains('btn-login') && !isAuthorized) {
+          alert("Сначала зарегистрируйтесь или войдите!");
+          return;
+        }
+
+        if (isAuthorized && (item === paymentsTab) && !isVerified) {
+          alert("Ошибка: Проведение любых операций заблокировано до подтверждения профиля!");
+          switchScreen('screen-main');
+          navItems.forEach(el => el.classList.remove('active'));
+          if (mainTab) mainTab.classList.add('active');
+          renderMainCards();
+          return;
+        }
+
+        navItems.forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+
+        if (isAuthorized) {
+          if (item === mainTab) {
+            switchScreen('screen-main');
+            renderMainCards();
+            loadActualRates(); 
+          } else if (item === paymentsTab) {
+            switchScreen('screen-payments');
+          } else if (item === historyTab) {
+            switchScreen('screen-history');
+            renderHistory();
+          } else if (item === loginBtn) {
+            switchScreen('screen-profile');
+            const savedLogin = localStorage.getItem('userLogin') || 'Пользователь';
+            const pName = document.getElementById('profile-name-display');
+            if (pName) pName.innerText = savedLogin;
+            updateProfileStatusText();
+          }
+        }
+      });
+    });
+
+    const openMyDataBtn = document.getElementById('open-my-data-btn');
+    if (openMyDataBtn) {
+        openMyDataBtn.addEventListener('click', () => {
+            navItems.forEach(el => el.classList.remove('active'));
+            if (loginBtn) loginBtn.classList.add('active');
+            switchScreen('screen-my-data');
+        });
+    }
+
+    function navigateToAndSwitch(screenId, targetTabElement) {
+      switchScreen(screenId);
+      navItems.forEach(el => el.classList.remove('active'));
+      if (targetTabElement) targetTabElement.classList.add('active');
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.content-screen').forEach(screen => {
+        screen.classList.remove('active-screen');
+      });
+
+      const targetScreen = document.getElementById(screenId);
+      if (targetScreen) {
+        targetScreen.classList.add('active-screen');
+        localStorage.setItem('currentScreen', screenId);
+      }
+
+      const sidebarText = document.getElementById('sidebar-text');
+      if (sidebarText && !isAuthorized) {
+        if (screenId === 'screen-auto-login') {
+          sidebarText.innerText = 'Войти';
+        } else if (screenId === 'screen-auth-register') {
+          sidebarText.innerText = 'Регистрация';
+        }
+      }
+    }
+
+    const loginRegex = /^[a-zA-Z0-9]{6,20}$/;
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+    // === ВХОД (БЕЗ АВТОМАТИЧЕСКОГО ПЕРЕБРОСА) ===
+    async function handleLogin() {
+      const loginField = document.getElementById('login-field');
+      const passwordField = document.getElementById('password-field');
+      
+      const email = loginField.value.trim();
+      const password = passwordField.value;
+
+      if (!loginRegex.test(email)) {
+        alert("Ошибка логина: используйте только английские буквы и цифры (от 6 до 20 символов).");
+        loginField.focus();
+        return;
+      }
+
+      if (!passwordRegex.test(password)) {
+        alert("Ошибка пароля: минимум 6 символов, обязательно должна быть хотя бы одна буква и одна цифра.");
+        passwordField.focus();
+        return;
+      }
+
+      try {
+        const response = await fetch(`${BACKEND_URL}/login`, {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({ username: email, password: password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            alert("Вход выполнен успешно!");
+            isAuthorized = true;
+            localStorage.setItem('isAuthorized', 'true');
+            localStorage.setItem('userLogin', email);
+            localStorage.setItem('userPassword', password);
+
+            if (data.user && data.user.passport_series_number) {
+                isVerified = true;
+                localStorage.setItem('isVerified', 'true');
+                
+                let rawDate = data.user.passport_issue_date ? data.user.passport_issue_date.split('T')[0] : '';
+                let formattedDate = rawDate;
+                if (rawDate.includes('-')) {
+                    const parts = rawDate.split('-');
+                    formattedDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
+                }
+
+                localStorage.setItem('passport_number', data.user.passport_series_number);
+                localStorage.setItem('passport_phone', data.user.phone_number);
+                localStorage.setItem('passport_issued', data.user.passport_issued_by);
+                localStorage.setItem('passport_date', formattedDate);
+            } else {
+                isVerified = false;
+                localStorage.setItem('isVerified', 'false');
+            }
+
+            document.getElementById('sidebar-text').innerText = formatLogin(email);
+            navigateToAndSwitch('screen-main', mainTab);
+            renderMainCards();
+            updateProfileStatusText();
+        } else {
+            // Исправлено: Просто выводим сообщение об ошибке, без насильного переключения экрана
+            if (data.message === 'Неверное имя пользователя или пароль' || response.status === 400) {
+                alert("Пользователь с такими данными не найден. Пожалуйста, проверьте логин/пароль или пройдите регистрацию.");
+            } else {
+                alert("Ошибка входа: " + data.message);
+            }
+        }
+      } catch (error) {
+        console.error('Ошибка сети:', error);
+        alert('Не удалось связаться с сервером. Проверь, запущен ли Node.js бэкенд!');
+      }
+    }
+
+    // РЕГИСТРАЦИЯ
+    async function handleRegister() {
+      const regLoginField = document.getElementById('reg-login-field');
+      const regPasswordField = document.getElementById('reg-password-field');
+
+      const email = regLoginField.value.trim();
+      const password = regPasswordField.value;
+
+      if (!loginRegex.test(email)) {
+        alert("Ошибка регистрации логина: только английские буквы и цифры (от 6 до 20 символов).");
+        regLoginField.focus();
+        return;
+      }
+
+      if (!passwordRegex.test(password)) {
+        alert("Ошибка регистрации пароля: минимум 6 символов, обязательно буквы и цифры.");
+        regPasswordField.focus();
+        return;
+      }
+
+      try {
+        const response = await fetch(`${BACKEND_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: email, password: password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("Регистрация успешна! Теперь вы можете войти.");
+          switchScreen('screen-auto-login'); 
+          document.getElementById('login-field').value = email;
+          document.getElementById('password-field').value = password;
+          regLoginField.value = '';
+          regPasswordField.value = '';
+        } else {
+          alert("Ошибка: " + data.message);
+        }
+      } catch (error) {
+        console.error('Ошибка сети:', error);
+        alert('Не удалось связаться с сервером при регистрации.');
+      }
+    }
+
+    const logoutBtn = document.querySelector('.top1');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!isAuthorized) {
+          alert("Вы еще не вошли в систему!");
+          return;
+        }
+
+        isAuthorized = false;
+        isVerified = false;
+        localStorage.setItem('isAuthorized', 'false');
+        localStorage.setItem('isVerified', 'false');
+        localStorage.removeItem('currentScreen');
+        localStorage.removeItem('userLogin');
+        localStorage.removeItem('userPassword');
+        localStorage.removeItem('passport_number');
+        localStorage.removeItem('passport_phone');
+        localStorage.removeItem('passport_issued');
+        localStorage.removeItem('passport_date');
+
+        document.getElementById('login-field').value = '';
+        document.getElementById('password-field').value = '';
+        document.getElementById('reg-login-field').value = '';
+        document.getElementById('reg-password-field').value = '';
+        document.getElementById('sidebar-text').innerText = 'Войти';
+
+        alert("Вы вышли из системы.");
+        navigateToAndSwitch('screen-auto-login', loginBtn);
+      });
+    }
+
+    initApp();
+
+    function selectCard(index) {
+      const balanceDisplay = document.getElementById('main-current-balance');
+      if (index === activeCardIndex) return;
+
+      balanceDisplay.classList.add('balance-fade-out');
+      setTimeout(() => {
+          activeCardIndex = index;
+          localStorage.setItem('activeCardIndex', index);
+          document.querySelectorAll('.card-wrapper').forEach((card, i) => {
+            card.classList.toggle('active-card', i === index);
+          });
+          const cards = getUserCards();
+          balanceDisplay.innerText = formatCurrency(cards[index].balance);
+          balanceDisplay.classList.remove('balance-fade-out');
+      }, 50);
+    }
+
+    function updateTransferSourceCards() {
+        const sourceSelect = document.getElementById('transfer-source-card');
+        const targetSelect = document.getElementById('transfer-target-account');
+        if (sourceSelect && targetSelect) {
+            sourceSelect.innerHTML = '';
+            targetSelect.innerHTML = '';
+            const cards = getUserCards();
+            cards.forEach(card => {
+                const optionSource = document.createElement('option');
+                optionSource.value = card.number;
+                optionSource.innerText = `Карта **** ${card.number} (${formatCurrency(card.balance)})`;
+                sourceSelect.appendChild(optionSource);
+
+                const optionTarget = document.createElement('option');
+                optionTarget.value = card.number;
+                optionTarget.innerText = `Карта **** ${card.number} (${formatCurrency(card.balance)})`;
+                targetSelect.appendChild(optionTarget);
+            });
+        }
+    }
+
+    function updateDepositCards() {
+        const sourceSelect = document.getElementById('deposit-source-card');
+        const targetSelect = document.getElementById('deposit-target-card');
+        if (sourceSelect && targetSelect) {
+            sourceSelect.innerHTML = '';
+            targetSelect.innerHTML = '';
+            const cards = getUserCards();
+            cards.forEach(card => {
+                const optionSource = document.createElement('option');
+                optionSource.value = card.number;
+                optionSource.innerText = `Карта **** ${card.number} (${formatCurrency(card.balance)})`;
+                sourceSelect.appendChild(optionSource);
+
+                const optionTarget = document.createElement('option');
+                optionTarget.value = card.number;
+                optionTarget.innerText = `Карта **** ${card.number} (${formatCurrency(card.balance)})`;
+                targetSelect.appendChild(optionTarget);
+            });
+        }
+    }
+    
+    function openTransferForm() {
+        if (!isVerified) return;
+        switchScreen('screen-payment-transfer');
+        navItems.forEach(el => el.classList.remove('active'));
+        if (paymentsTab) paymentsTab.classList.add('active');
+        updateTransferSourceCards();
+    }
+
+    function openDepositForm() {
+        if (!isVerified) return;
+        switchScreen('screen-payment-deposit');
+        navItems.forEach(el => el.classList.remove('active'));
+        if (paymentsTab) paymentsTab.classList.add('active');
+        updateDepositCards();
+    }
+
+    function cancelTransfer() {
+        document.getElementById('transfer-amount').value = '';
+        switchScreen('screen-payments');
+    }
+
+    function cancelDeposit() {
+        document.getElementById('deposit-amount').value = '';
+        switchScreen('screen-payments');
+    }
+
+    function handleTransferSubmit() {
+        const sourceCardNumber = document.getElementById('transfer-source-card').value;
+        const targetCardNumber = document.getElementById('transfer-target-account').value;
+        const amountInput = document.getElementById('transfer-amount').value.trim();
+        const amount = parseFloat(amountInput);
+
+        if (sourceCardNumber === targetCardNumber) {
+            alert("Ошибка: Нельзя перевести средства на ту же самую карту.");
+            return;
+        }
+        if (!amountInput || isNaN(amount) || amount <= 0) {
+            alert("Ошибка: Укажите корректную сумму перевода.");
+            return;
+        }
+        if (amount > 10000000) {
+            alert("Ошибка: Максимальная сумма разового перевода — 10 000 000 ₽");
+            return;
+        }
+
+        let cards = getUserCards();
+        const sourceCard = cards.find(c => c.number === sourceCardNumber);
+        const targetCard = cards.find(c => c.number === targetCardNumber);
+
+        if (sourceCard.balance < amount) {
+            alert(`Ошибка: Недостаточно средств на карте **** ${sourceCardNumber}.\nТекущий баланс: ${formatCurrency(sourceCard.balance)}`);
+            return;
+        }
+
+        sourceCard.balance -= amount;
+        targetCard.balance += amount;
+        saveUserCards(cards);
+
+        addHistoryEntry('Перевод', amount, sourceCardNumber, `С карты **** ${sourceCardNumber} на карту **** ${targetCardNumber}`);
+        alert(`Перевод успешно выполнен!\nСписано: ${formatCurrency(amount)} с карты **** ${sourceCardNumber}\nЗачислено на карту **** ${targetCardNumber}`);
+        cancelTransfer();
+        navigateToAndSwitch('screen-main', mainTab);
+        renderMainCards();
+    }
+
+    function handleDepositSubmit() {
+        const sourceCardNumber = document.getElementById('deposit-source-card').value;
+        const targetCardNumber = document.getElementById('deposit-target-card').value;
+        const amountInput = document.getElementById('deposit-amount').value.trim();
+        const amount = parseFloat(amountInput);
+
+        if (sourceCardNumber === targetCardNumber) {
+            alert("Ошибка: Нельзя пополнить карту с неё же самой. Выберите разные счета.");
+            return;
+        }
+        if (!amountInput || isNaN(amount) || amount <= 0) {
+            alert("Ошибка: Укажите корректную сумму пополнения.");
+            return;
+        }
+        if (amount > 10000000) {
+            alert("Ошибка: Максимальная сумма разового пополнения — 10 000 000 ₽");
+            return;
+        }
+
+        let cards = getUserCards();
+        const sourceCard = cards.find(c => c.number === sourceCardNumber);
+        const targetCard = cards.find(c => c.number === targetCardNumber);
+
+        if (sourceCard.balance < amount) {
+            alert(`Ошибка: Недостаточно средств на карте списания **** ${sourceCardNumber}.\nТекущий баланс: ${formatCurrency(sourceCard.balance)}`);
+            return;
+        }
+
+        sourceCard.balance -= amount;
+        targetCard.balance += amount;
+        saveUserCards(cards);
+
+        addHistoryEntry('Пополнение', amount, targetCardNumber, `С карты **** ${sourceCardNumber} на карту **** ${targetCardNumber}`);
+        alert(`Счёт успешно пополнен!\nСписано: ${formatCurrency(amount)} с карты **** ${sourceCardNumber}\nЗачислено: ${formatCurrency(amount)} на карту **** ${targetCardNumber}`);
+        cancelDeposit();
+        navigateToAndSwitch('screen-main', mainTab);
+        renderMainCards(); 
+    }
+</script>
+</body>
+</html>
